@@ -8,15 +8,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { 
-  height: 100vh; 
-  overflow: hidden;
-  font-family: 'Poppins', sans-serif; 
-}
+html, body { height: 100vh; overflow: hidden; font-family: 'Poppins', sans-serif; }
 
 body {
   background: #0B1B36;
-  background-image: 
+  background-image:
     radial-gradient(circle at 20% 20%, rgba(23,102,77,.25) 0%, transparent 40%),
     radial-gradient(circle at 80% 80%, rgba(205,170,85,.2) 0%, transparent 40%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23CDAA55' stroke-width='1.2' opacity='0.15'%3E%3Ccircle cx='45' cy='45' r='16'/%3E%3Cpath d='M35 35 L55 55 M55 35 L35 55'/%3E%3Ccircle cx='160' cy='150' r='15'/%3E%3Cpath d='M145 150 L175 150 M160 135 L160 165'/%3E%3Ccircle cx='100' cy='90' r='10'/%3E%3Ccircle cx='200' cy='90' r='12'/%3E%3Cpath d='M200 78 L200 102'/%3E%3C/g%3E%3C/svg%3E");
@@ -141,23 +137,23 @@ body::before {
   width: 110px;
   height: 110px;
   background: transparent;
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin: -20px 0;
 }
 
-.emp-header-logo img { 
-  width: 100%; 
-  height: 100%; 
-  object-fit: contain; 
+.emp-header-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
 }
 
-.emp-header-logo i { 
-  color: #0B1B36; 
+.emp-header-logo i {
+  color: #0B1B36;
   font-size: 2.5rem;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
 }
@@ -166,15 +162,15 @@ body::before {
 
 .emp-header-text .brand {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.4rem; 
+  font-size: 1.4rem;
   letter-spacing: 1.8px;
-  color: #000000; 
+  color: #000000;
   line-height: 1;
   text-shadow: 0 1px 2px rgba(255,255,255,.3);
 }
 
 .emp-header-text .sub {
-  font-size: .62rem; 
+  font-size: .62rem;
   letter-spacing: 3.5px;
   color: #000000;
   margin-top: 4px;
@@ -187,12 +183,12 @@ body::before {
   color: #0B1B36;
   padding: 8px 16px;
   border-radius: 25px;
-  font-size: .62rem; 
+  font-size: .62rem;
   font-weight: 800;
   letter-spacing: 1.8px;
   box-shadow: 0 4px 12px rgba(0,0,0,.3);
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
   gap: 6px;
   border: 1px solid rgba(255,255,255,.3);
 }
@@ -406,6 +402,42 @@ body::before {
   overflow-y: auto;
 }
 
+/* Internal detail grid inside collapsible tabs */
+.emp-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+}
+
+.emp-detail-item {
+  padding: 7px 10px;
+  background: rgba(205,170,85,.06);
+  border-left: 2px solid rgba(205,170,85,.4);
+  border-radius: 4px;
+}
+
+.emp-detail-label {
+  font-size: .5rem;
+  color: rgba(240,217,143,.8);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 3px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+.emp-detail-label i { color: #CDAA55; font-size: .6rem; }
+
+.emp-detail-value {
+  font-size: .72rem;
+  color: #FFFFFF;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.emp-detail-item.full-width { grid-column: 1 / -1; }
+
 /* ============ FOOTER — SOFT GOLD ============ */
 .emp-footer {
   background: linear-gradient(105deg,
@@ -477,10 +509,7 @@ body::before {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.loading-screen p { 
-  color: #fff; font-size: .9rem; 
-  letter-spacing: 2px; opacity: .9;
-}
+.loading-screen p { color: #fff; font-size: .9rem; letter-spacing: 2px; opacity: .9; }
 
 .not-found-screen h2 {
   font-family: 'Bebas Neue', sans-serif;
@@ -489,7 +518,7 @@ body::before {
 }
 
 .not-found-screen p {
-  color: rgba(255,255,255,.85); 
+  color: rgba(255,255,255,.85);
   font-size: .85rem; max-width: 400px; line-height: 1.7;
 }
 
@@ -536,7 +565,6 @@ body::before {
   }
 
   body::before { display: none !important; }
-
   .print-btn, .loading-screen, .not-found-screen { display: none !important; }
 
   .card-wrapper {
@@ -628,12 +656,12 @@ body::before {
     break-before: page !important;
   }
 
-  .emp-info-item {
+  .emp-info-item, .emp-detail-item {
     page-break-inside: avoid !important;
     padding: 5px 6px !important;
   }
 
-  .emp-info-grid { gap: 6px 10px !important; }
+  .emp-info-grid, .emp-detail-grid { gap: 6px 10px !important; }
   .emp-section-title { page-break-after: avoid !important; }
 
   .emp-block-content {
@@ -658,8 +686,8 @@ body::before {
     transition: none !important;
   }
 
-  .emp-info-value { font-size: .7rem !important; }
-  .emp-info-label { font-size: .48rem !important; }
+  .emp-info-value, .emp-detail-value { font-size: .7rem !important; }
+  .emp-info-label, .emp-detail-label { font-size: .48rem !important; }
   .emp-section-title { font-size: .75rem !important; }
 }
 </style>
@@ -685,7 +713,7 @@ body::before {
 
 <div class="card-wrapper" id="profileCard" style="display: none;">
   <div class="employee-card">
-    
+
     <div class="emp-header">
       <div class="emp-header-left">
         <div class="emp-header-logo">
@@ -702,7 +730,7 @@ body::before {
     </div>
 
     <div class="emp-body">
-      
+
       <div class="emp-sidebar">
         <div class="emp-photo-frame">
           <div class="emp-photo" id="photoBox">
@@ -759,6 +787,7 @@ body::before {
           <div class="emp-info-item full-width"><div class="emp-info-label"><i class="fas fa-globe"></i> Website</div><div class="emp-info-value" id="empWebsite">—</div></div>
         </div>
 
+        <!-- Job Description -->
         <div class="emp-block-wrapper" onclick="toggleBlock(this)">
           <div class="emp-block-header">
             <div class="title"><i class="fas fa-tasks"></i> Job Description</div>
@@ -767,6 +796,7 @@ body::before {
           <div class="emp-block-content" id="empJobDesc">—</div>
         </div>
 
+        <!-- Responsibilities -->
         <div class="emp-block-wrapper" onclick="toggleBlock(this)">
           <div class="emp-block-header">
             <div class="title"><i class="fas fa-list-check"></i> Responsibilities</div>
@@ -775,6 +805,7 @@ body::before {
           <div class="emp-block-content" id="empResponsibilities">—</div>
         </div>
 
+        <!-- Skills -->
         <div class="emp-block-wrapper" onclick="toggleBlock(this)">
           <div class="emp-block-header">
             <div class="title"><i class="fas fa-star"></i> Skills</div>
@@ -782,10 +813,71 @@ body::before {
           </div>
           <div class="emp-block-content" id="empSkills">—</div>
         </div>
+
+        <!-- ✅ NEW: Passport Details Tab -->
+        <div class="emp-block-wrapper" onclick="toggleBlock(this)">
+          <div class="emp-block-header">
+            <div class="title"><i class="fas fa-passport"></i> Passport Details</div>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="emp-block-content">
+            <div class="emp-detail-grid">
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-passport"></i> Passport Number</div>
+                <div class="emp-detail-value" id="ppNumber">—</div>
+              </div>
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-passport"></i> Previous Passport</div>
+                <div class="emp-detail-value" id="ppPrevious">—</div>
+              </div>
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-calendar-plus"></i> Issue Date</div>
+                <div class="emp-detail-value" id="ppIssue">—</div>
+              </div>
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-calendar-times"></i> Expiry Date</div>
+                <div class="emp-detail-value" id="ppExpiry">—</div>
+              </div>
+              <div class="emp-detail-item full-width">
+                <div class="emp-detail-label"><i class="fas fa-map-marker-alt"></i> Place of Issue</div>
+                <div class="emp-detail-value" id="ppIssuePlace">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ NEW: CNIC Details Tab -->
+        <div class="emp-block-wrapper" onclick="toggleBlock(this)">
+          <div class="emp-block-header">
+            <div class="title"><i class="fas fa-id-card"></i> CNIC Details</div>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="emp-block-content">
+            <div class="emp-detail-grid">
+              <div class="emp-detail-item full-width">
+                <div class="emp-detail-label"><i class="fas fa-id-card"></i> CNIC Number</div>
+                <div class="emp-detail-value" id="cnicNumber">—</div>
+              </div>
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-calendar-plus"></i> Issue Date</div>
+                <div class="emp-detail-value" id="cnicIssue">—</div>
+              </div>
+              <div class="emp-detail-item">
+                <div class="emp-detail-label"><i class="fas fa-calendar-times"></i> Expiry Date</div>
+                <div class="emp-detail-value" id="cnicExpiry">—</div>
+              </div>
+              <div class="emp-detail-item full-width">
+                <div class="emp-detail-label"><i class="fas fa-map-marker-alt"></i> Address on CNIC</div>
+                <div class="emp-detail-value" id="cnicAddress">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <!-- ✅ FOOTER — original numbers + Tel & Fax added -->
+    <!-- FOOTER -->
     <div class="emp-footer">
       <div class="emp-footer-left">
         <div class="emp-footer-item"><i class="fas fa-map-marker-alt"></i><span>Chak Qazi, Sialkot, Punjab, Pakistan</span></div>
@@ -837,7 +929,8 @@ body::before {
           const el = document.getElementById(id);
           if (el) el.textContent = val || '—';
         };
-        
+
+        // Main fields
         set('empName', emp.name); set('empFullName', emp.name); set('empSurname', emp.surname);
         set('empDesig', emp.designation); set('empDesignation2', emp.designation);
         set('empId', emp.employeeId || empId);
@@ -846,19 +939,39 @@ body::before {
         set('empNationality', emp.nationality); set('empReligion', emp.religion);
         set('empFather', emp.fatherName); set('empMother', emp.motherName);
         set('empCnic', emp.cnic); set('empPassport', emp.passport);
-        set('empAddress', emp.address); set('empIssue', emp.issueDate); set('empExpire', emp.expiryDate);
-        set('empJoining', emp.joiningDate); set('empPassportIssue', emp.passportIssue);
-        set('empPassportExpiry', emp.passportExpiry); set('empEmploymentIssue', emp.employmentIssue);
-        set('empEmploymentExpiry', emp.employmentExpiry); set('empCompany', emp.company);
+        set('empAddress', emp.address);
+        set('empIssue', emp.issueDate); set('empExpire', emp.expiryDate);
+        set('empJoining', emp.joiningDate);
+        set('empPassportIssue', emp.passportIssue);
+        set('empPassportExpiry', emp.passportExpiry);
+        set('empEmploymentIssue', emp.employmentIssue);
+        set('empEmploymentExpiry', emp.employmentExpiry);
+        set('empCompany', emp.company);
         set('empPhone', emp.phone); set('empEmail', emp.email); set('empWebsite', emp.website);
-        set('empJobDesc', emp.jobDescription); set('empResponsibilities', emp.responsibilities);
+        set('empJobDesc', emp.jobDescription);
+        set('empResponsibilities', emp.responsibilities);
         set('empSkills', emp.skills);
 
+        // Passport tab
+        set('ppNumber', emp.passport);
+        set('ppPrevious', emp.passportPrevious);
+        set('ppIssue', emp.passportIssue);
+        set('ppExpiry', emp.passportExpiry);
+        set('ppIssuePlace', emp.passportIssuePlace);
+
+        // CNIC tab
+        set('cnicNumber', emp.cnic);
+        set('cnicIssue', emp.issueDate);
+        set('cnicExpiry', emp.expiryDate);
+        set('cnicAddress', emp.address);
+
+        // Star rating
         if (emp.starRating) {
           const stars = '★'.repeat(emp.starRating) + '☆'.repeat(5 - emp.starRating);
           document.getElementById('empRating').textContent = stars + ' (' + emp.starRating + '/5)';
         }
 
+        // Photo
         const photoBox = document.getElementById('photoBox');
         if (emp.photo) {
           const img = new Image();
