@@ -53,7 +53,6 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 .mobile-nav .mn-item.active i{color:var(--gold-2)}
 .mobile-nav .mn-item .mn-badge{position:absolute;top:4px;right:calc(50% - 18px);background:var(--gold);color:var(--ink);font-size:.5rem;font-weight:700;min-width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px;font-family:'JetBrains Mono',monospace;}
 
-/* ✅ Top strip — shorter height (50px) */
 .top-strip{position:relative;overflow:visible;background:#FAF8F2;padding:4px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(15,31,61,.06);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);flex-wrap:wrap;gap:10px;min-height:50px;}
 .top-strip::before{content:'';position:absolute;inset:0;background-image:url('images/back.png');background-size:180px auto;background-repeat:repeat-x;background-position:center;opacity:0.30;pointer-events:none;z-index:0;}
 .top-strip .left-brand,.top-strip .right{position:relative;z-index:2;}
@@ -69,7 +68,8 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
 .page{display:none}
-.page.active{display:block}
+.page.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 .hero{position:relative;min-height:72vh;overflow:hidden;background:var(--ink);display:flex;align-items:center;padding:60px 50px;box-shadow:inset 0 -1px rgba(205,170,85,.4);}
 .hero-bg{position:absolute;inset:0;background-image:url('images/hero-bg.png');background-size:cover;background-position:center;opacity:.55;z-index:0;animation:heroZoom 25s ease-in-out infinite alternate}
@@ -467,6 +467,49 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 
 .main{margin-left:92px}
 
+/* =========================== STAFF / TEAM =========================== */
+.staff-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 36px}
+.staff-tab{padding:12px 26px;border-radius:60px;background:var(--white);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--line);transition:.3s;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.staff-tab:hover{border-color:var(--gold);color:var(--gold-3);transform:translateY(-2px)}
+.staff-tab.active{background:linear-gradient(135deg,var(--ink),var(--green-3));color:var(--gold-2);border-color:transparent;box-shadow:0 10px 30px rgba(11,27,54,.25)}
+.staff-tab i{font-size:.75rem}
+
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));gap:24px;justify-content:center}
+.staff-card{background:var(--white);border-radius:22px;overflow:hidden;border:1px solid rgba(11,27,54,.08);box-shadow:var(--shadow-md);cursor:pointer;transition:.4s;position:relative;display:flex;flex-direction:column}
+.staff-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold));transform:scaleX(0);transform-origin:left;transition:.4s;z-index:3}
+.staff-card:hover::before{transform:scaleX(1)}
+.staff-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:transparent}
+.staff-card .sc-photo{width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,var(--cream),var(--cream-2));overflow:hidden;position:relative}
+.staff-card .sc-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:.7s;display:block}
+.staff-card:hover .sc-photo img{transform:scale(1.06)}
+.staff-card .sc-info{padding:22px 20px 24px;text-align:center}
+.staff-card .sc-info h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.staff-card .sc-info .role{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:14px}
+.staff-card .sc-info .view{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-3);font-weight:700;transition:.3s}
+.staff-card:hover .sc-info .view{gap:10px;color:var(--gold)}
+
+/* Full profile page */
+.staff-profile{max-width:1040px;margin:0 auto;background:var(--white);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(280px,.85fr) 1.15fr;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.staff-profile .spp-photo{background:linear-gradient(160deg,var(--cream),var(--cream-2));min-height:480px;position:relative;overflow:hidden}
+.staff-profile .spp-photo img{width:100%;height:100%;min-height:480px;object-fit:cover;object-position:center top;display:block}
+.staff-profile .spp-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,19,38,.35));pointer-events:none}
+.staff-profile .spp-info{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.staff-profile .spp-info .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:12px;display:inline-flex;align-items:center;gap:10px}
+.staff-profile .spp-info .eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.staff-profile .spp-info h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:8px}
+.staff-profile .spp-info .role{display:inline-block;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;padding:7px 16px;border-radius:60px;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:24px;width:fit-content}
+.staff-profile .spp-info .bio{font-size:.88rem;color:var(--muted);line-height:1.9;margin-bottom:26px}
+.staff-profile .spp-info .duties-title{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-3);font-weight:700;margin-bottom:14px}
+.staff-profile .spp-info .duties{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.staff-profile .spp-info .duties li{display:flex;align-items:flex-start;gap:11px;font-size:.82rem;color:var(--ink);line-height:1.55}
+.staff-profile .spp-info .duties li i{color:var(--gold-3);font-size:.62rem;margin-top:5px;flex-shrink:0}
+.staff-profile .spp-info .contact-row{display:flex;gap:10px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
+.staff-profile .spp-info .contact-row a{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:60px;background:var(--cream);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);transition:.3s;font-weight:700}
+.staff-profile .spp-info .contact-row a:hover{background:var(--ink);color:var(--gold-2);border-color:var(--ink);transform:translateY(-2px)}
+
+.staff-back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:60px;background:var(--white);border:1.5px solid var(--line);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;transition:.3s;margin-bottom:24px;cursor:pointer}
+.staff-back-btn:hover{background:var(--ink);color:var(--gold-2);border-color:var(--ink);transform:translateX(-4px)}
+
 @media(max-width:1200px){
   .side-panel{left:76px}
   .sidebar{width:76px}
@@ -486,6 +529,8 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
   .feature-strip{grid-template-columns:repeat(2,1fr)}
   .gallery-masonry{grid-template-columns:repeat(3,1fr)}
   .checkout-wrap{grid-template-columns:1fr 1fr}
+  .staff-profile{grid-template-columns:1fr}
+  .staff-profile .spp-photo,.staff-profile .spp-photo img{min-height:340px;height:340px}
 }
 
 @media(max-width:900px){
@@ -650,6 +695,11 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
   .wa-btn{width:44px;height:44px;font-size:1.2rem;bottom:76px;right:14px}
   .music-btn{width:44px;height:44px;font-size:.95rem;bottom:130px;right:14px}
   .back-top{width:36px;height:36px;font-size:.75rem;bottom:184px;right:14px}
+  .staff-profile{padding:0;margin:0 16px}
+  .staff-profile .spp-info{padding:28px 20px}
+  .staff-profile .spp-info h2{font-size:1.4rem}
+  .staff-profile .spp-info .contact-row{flex-direction:column}
+  .staff-profile .spp-info .contact-row a{width:100%;justify-content:center}
 }
 
 @media(max-width:560px){
@@ -685,12 +735,12 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
     <a class="side-item" data-page="products" onclick="go('products')"><i class="fas fa-tshirt"></i><span class="tooltip">Products</span></a>
     <a class="side-item" data-page="services" onclick="go('services')"><i class="fas fa-layer-group"></i><span class="tooltip">Services</span></a>
     <a class="side-item" data-page="gallery" onclick="go('gallery')"><i class="fas fa-images"></i><span class="tooltip">Gallery</span></a>
+    <a class="side-item" data-page="staff" onclick="go('staff')"><i class="fas fa-users"></i><span class="tooltip">Our Staff</span></a>
     <a class="side-item" data-page="contact" onclick="go('contact')"><i class="fas fa-paper-plane"></i><span class="tooltip">Contact</span></a>
-    <a class="side-item" data-page="cart" onclick="go('cart')"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartBadge">0</span><span class="tooltip">Cart</span></a>
+    <a class="side-item" data-page="cart" onclick="go('cart')"><i class="fas fa-shopping-bag"></i><span class="side-cart-badge" id="cartBadge">0</span><span class="tooltip">Cart</span></a>
   </nav>
 </aside>
 
-<!-- ✅ Side panel — ALL original numbers + Tel & Fax -->
 <div class="side-panel" id="sidePanel">
   <a class="panel-btn" href="https://wa.me/923333939888" target="_blank"><i class="fab fa-whatsapp"></i><span class="panel-label">WhatsApp 1</span></a>
   <a class="panel-btn" href="https://wa.me/923349855976" target="_blank"><i class="fab fa-whatsapp"></i><span class="panel-label">WhatsApp 2</span></a>
@@ -707,6 +757,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
     <a class="mn-item active" data-page="home" onclick="go('home')"><i class="fas fa-home"></i><span>Home</span></a>
     <a class="mn-item" data-page="products" onclick="go('products')"><i class="fas fa-tshirt"></i><span>Shop</span></a>
     <a class="mn-item" data-page="gallery" onclick="go('gallery')"><i class="fas fa-images"></i><span>Gallery</span></a>
+    <a class="mn-item" data-page="staff" onclick="go('staff')"><i class="fas fa-users"></i><span>Staff</span></a>
     <a class="mn-item" data-page="contact" onclick="go('contact')"><i class="fas fa-paper-plane"></i><span>Contact</span></a>
     <a class="mn-item" data-page="cart" onclick="go('cart')"><i class="fas fa-shopping-bag"></i><span>Cart</span><span class="mn-badge" id="mobileCartBadge">0</span></a>
   </div>
@@ -722,7 +773,6 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
       <div class="brand-sub">Traders · Sportswear</div>
     </div>
   </div>
-  <!-- ✅ Top strip — Time with label + Email -->
   <div class="right">
     <span class="live-clock"><i class="fas fa-clock" style="margin-right:5px;"></i>Time: <span id="liveClock">--:--:--</span></span>
     <a href="mailto:stitch@nusratorehmat.com"><i class="fas fa-envelope" style="margin-right:5px;"></i>stitch@nusratorehmat.com</a>
@@ -974,7 +1024,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
       <p>Real shots from our workshop and past orders. Get inspired for your next custom piece.</p>
     </div>
   </div>
-    <div class="section">
+  <div class="section">
     <div class="gallery-masonry" id="galleryMasonry"></div>
   </div>
 </div>
@@ -999,6 +1049,240 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
         <div class="service-row"><div class="sr-num">/ 05</div><div><h3>Nationwide Delivery</h3><p>Reliable shipping across Pakistan with trusted courier partners.</p></div></div>
         <div class="service-row"><div class="sr-num">/ 06</div><div><h3>Direct Support</h3><p>Message us on WhatsApp anytime. Talk directly to the owner.</p></div></div>
       </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= OUR STAFF (LIST PAGE) ================= -->
+<div class="page" id="page-staff">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / <span>Our Staff</span></div>
+      <h1>The people behind <em>every stitch.</em></h1>
+      <p>Meet the team that keeps Nusrat O Rehmat Traders running — from the workshop floor to finance and HR.</p>
+    </div>
+  </div>
+
+  <section class="section cream">
+    <div class="section-inner">
+      <div class="section-head center reveal">
+        <div>
+          <div class="label">Our Team</div>
+          <h2>Meet the <em>team.</em></h2>
+        </div>
+      </div>
+
+      <div class="staff-tabs">
+        <button class="staff-tab active" onclick="go('staff-ceo')"><i class="fas fa-user-tie"></i> CEO &amp; Proprietor</button>
+        <button class="staff-tab" onclick="go('staff-management')"><i class="fas fa-users-cog"></i> Management</button>
+      </div>
+
+      <div class="staff-grid">
+        <article class="staff-card" onclick="go('staff-zahid')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('staff-zahid')}">
+          <div class="sc-photo">
+            <img src="images/staff-zahid.png" alt="Zahid Salman" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B1B36/CDAA55?text=Zahid+Salman'">
+          </div>
+          <div class="sc-info">
+            <h3>Zahid Salman</h3>
+            <div class="role">CEO &amp; Proprietor</div>
+            <span class="view">View Profile <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </article>
+
+        <article class="staff-card" onclick="go('staff-ameer')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('staff-ameer')}">
+          <div class="sc-photo">
+            <img src="images/staff-ameer.jpg" alt="Ameer Ul Hassan" onerror="this.onerror=null;this.src='https://placehold.co/600x600/17664D/F0D98F?text=Ameer+Ul+Hassan'">
+          </div>
+          <div class="sc-info">
+            <h3>Ameer Ul Hassan</h3>
+            <div class="role">Lab Manager</div>
+            <span class="view">View Profile <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </article>
+
+        <article class="staff-card" onclick="go('staff-hameeda')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('staff-hameeda')}">
+          <div class="sc-photo">
+            <img src="images/staff-hameeda.jpeg" alt="Hameeda Begum" onerror="this.onerror=null;this.src='https://placehold.co/600x600/17664D/F0D98F?text=Hameeda+Begum'">
+          </div>
+          <div class="sc-info">
+            <h3>Hameeda Begum</h3>
+            <div class="role">HR &amp; Finance Manager</div>
+            <span class="view">View Profile <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MANAGEMENT TAB -->
+<div class="page" id="page-staff-management">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / Our Staff / <span>Management</span></div>
+      <h1>Our <em>management.</em></h1>
+      <p>The team managing day-to-day operations, production and administration.</p>
+    </div>
+  </div>
+  <section class="section cream">
+    <div class="section-inner">
+      <button class="staff-back-btn" onclick="go('staff')"><i class="fas fa-arrow-left"></i> Back to Our Staff</button>
+      <div class="staff-grid">
+        <article class="staff-card" onclick="go('staff-ameer')" tabindex="0">
+          <div class="sc-photo"><img src="images/staff-ameer.jpg" alt="Ameer Ul Hassan" onerror="this.onerror=null;this.src='https://placehold.co/600x600/17664D/F0D98F?text=Ameer+Ul+Hassan'"></div>
+          <div class="sc-info"><h3>Ameer Ul Hassan</h3><div class="role">Lab Manager</div><span class="view">View Profile <i class="fas fa-arrow-right"></i></span></div>
+        </article>
+        <article class="staff-card" onclick="go('staff-hameeda')" tabindex="0">
+          <div class="sc-photo"><img src="images/staff-hameeda.jpeg" alt="Hameeda Begum" onerror="this.onerror=null;this.src='https://placehold.co/600x600/17664D/F0D98F?text=Hameeda+Begum'"></div>
+          <div class="sc-info"><h3>Hameeda Begum</h3><div class="role">HR &amp; Finance Manager</div><span class="view">View Profile <i class="fas fa-arrow-right"></i></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CEO TAB -->
+<div class="page" id="page-staff-ceo">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / Our Staff / <span>CEO &amp; Proprietor</span></div>
+      <h1>CEO &amp; <em>Proprietor.</em></h1>
+      <p>Leading Nusrat O Rehmat Traders from the front.</p>
+    </div>
+  </div>
+  <section class="section cream">
+    <div class="section-inner">
+      <button class="staff-back-btn" onclick="go('staff')"><i class="fas fa-arrow-left"></i> Back to Our Staff</button>
+      <div class="staff-grid">
+        <article class="staff-card" onclick="go('staff-zahid')" tabindex="0">
+          <div class="sc-photo"><img src="images/staff-zahid.png" alt="Zahid Salman" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B1B36/CDAA55?text=Zahid+Salman'"></div>
+          <div class="sc-info"><h3>Zahid Salman</h3><div class="role">CEO &amp; Proprietor</div><span class="view">View Profile <i class="fas fa-arrow-right"></i></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ZAHID SALMAN PROFILE -->
+<div class="page" id="page-staff-zahid">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / Our Staff / CEO &amp; Proprietor / <span>Zahid Salman</span></div>
+      <h1>CEO <em>Profile.</em></h1>
+    </div>
+  </div>
+  <section class="section cream">
+    <div class="section-inner">
+      <button class="staff-back-btn" onclick="go('staff-ceo')"><i class="fas fa-arrow-left"></i> Back to CEO &amp; Proprietor</button>
+      <article class="staff-profile">
+        <div class="spp-photo">
+          <img src="images/staff-zahid.png" alt="Zahid Salman" onerror="this.onerror=null;this.src='https://placehold.co/700x900/0B1B36/CDAA55?text=Zahid+Salman'">
+        </div>
+        <div class="spp-info">
+          <div class="eyebrow">Our Leadership</div>
+          <h2>Zahid Salman</h2>
+          <div class="role">CEO &amp; Proprietor</div>
+          <p class="bio">Zahid Salman is the founder and proprietor of Nusrat O Rehmat Traders. He established the company in 2022 in Chak Qazi, Sialkot with a single mission: to make premium custom sportswear that athletes and teams can trust. He personally oversees client relationships, production quality, and long-term growth of the business.</p>
+          <div class="duties-title">Key Responsibilities</div>
+          <ul class="duties">
+            <li><i class="fas fa-check"></i> Set the company vision, strategy, and business growth plan</li>
+            <li><i class="fas fa-check"></i> Manage client relationships and confirm major orders</li>
+            <li><i class="fas fa-check"></i> Monitor production quality and final product delivery</li>
+            <li><i class="fas fa-check"></i> Handle dealings with suppliers and international buyers</li>
+            <li><i class="fas fa-check"></i> Provide daily direction and leadership to the team</li>
+            <li><i class="fas fa-check"></i> Approve pricing, partnerships, and new product lines</li>
+          </ul>
+          <div class="contact-row">
+            <a href="https://wa.me/923333939888" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+923333939888"><i class="fas fa-phone"></i> Call</a>
+            <a href="mailto:stitch@nusratorehmat.com"><i class="fas fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- AMEER UL HASSAN PROFILE -->
+<div class="page" id="page-staff-ameer">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / Our Staff / Management / <span>Ameer Ul Hassan</span></div>
+      <h1>Manager <em>Profile.</em></h1>
+    </div>
+  </div>
+  <section class="section cream">
+    <div class="section-inner">
+      <button class="staff-back-btn" onclick="go('staff-management')"><i class="fas fa-arrow-left"></i> Back to Management</button>
+      <article class="staff-profile">
+        <div class="spp-photo">
+          <img src="images/staff-ameer.jpg" alt="Ameer Ul Hassan" onerror="this.onerror=null;this.src='https://placehold.co/700x900/17664D/F0D98F?text=Ameer+Ul+Hassan'">
+        </div>
+        <div class="spp-info">
+          <div class="eyebrow">Our Management Team</div>
+          <h2>Ameer Ul Hassan</h2>
+          <div class="role">Lab Manager</div>
+          <p class="bio">Ameer Ul Hassan is the Lab Manager at Nusrat O Rehmat Traders. He runs the production floor — from fabric selection and cutting, to sublimation printing and final quality inspection. Every order that leaves the workshop has passed through his team's eyes.</p>
+          <div class="duties-title">Key Responsibilities</div>
+          <ul class="duties">
+             <li><i class="fas fa-check"></i> Supervise daily operations of the lab and production floor</li>
+            <li><i class="fas fa-check"></i> Perform quality checks on fabric, cutting, and sublimation printing</li>
+            <li><i class="fas fa-check"></i> Manage sample development and the design approval process</li>
+            <li><i class="fas fa-check"></i> Assign tasks to the production team and track deadlines</li>
+            <li><i class="fas fa-check"></i> Ensure machinery maintenance and safety standards</li>
+            <li><i class="fas fa-check"></i> Carry out final inspection before every piece is dispatched</li>
+          </ul>
+          <div class="contact-row">
+            <a href="https://wa.me/923333939888" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="mailto:stitch@nusratorehmat.com"><i class="fas fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- HAMEEDA BEGUM PROFILE -->
+<div class="page" id="page-staff-hameeda">
+  <div class="page-head">
+    <div class="ph-bg" style="background-image:url('images/factory.png')"></div>
+    <div class="page-head-inner">
+      <div class="crumbs">Home / Our Staff / Management / <span>Hameeda Begum</span></div>
+      <h1>Manager <em>Profile.</em></h1>
+    </div>
+  </div>
+  <section class="section cream">
+    <div class="section-inner">
+      <button class="staff-back-btn" onclick="go('staff-management')"><i class="fas fa-arrow-left"></i> Back to Management</button>
+      <article class="staff-profile">
+        <div class="spp-photo">
+          <img src="images/staff-hameeda.jpeg" alt="Hameeda Begum" onerror="this.onerror=null;this.src='https://placehold.co/700x900/17664D/F0D98F?text=Hameeda+Begum'">
+        </div>
+        <div class="spp-info">
+          <div class="eyebrow">Our Management Team</div>
+          <h2>Hameeda Begum</h2>
+          <div class="role">HR &amp; Finance Manager</div>
+          <p class="bio">Hameeda Begum is the HR &amp; Finance Manager at Nusrat O Rehmat Traders. She manages the people and the numbers — staff hiring, payroll, client billing, and daily accounts. If you have a question about an invoice or an employee matter, she's the one to talk to.</p>
+          <div class="duties-title">Key Responsibilities</div>
+          <ul class="duties">
+            <li><i class="fas fa-check"></i> Manage staff hiring, onboarding, and attendance</li>
+            <li><i class="fas fa-check"></i> Maintain salaries, payroll, and employee records</li>
+            <li><i class="fas fa-check"></i> Handle invoices, payments, and daily accounts</li>
+            <li><i class="fas fa-check"></i> Verify client billing and order confirmations</li>
+            <li><i class="fas fa-check"></i> Uphold HR policies and look after staff welfare</li>
+            <li><i class="fas fa-check"></i> Prepare monthly financial reports and track budgets</li>
+          </ul>
+          <div class="contact-row">
+            <a href="https://wa.me/923349855976" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="mailto:stitch@nusratorehmat.com"><i class="fas fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </div>
@@ -1137,7 +1421,6 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
   </section>
 </div>
 
-<!-- ✅ Footer — ALL original numbers + Tel & Fax added -->
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-top">
@@ -1153,6 +1436,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
         <a onclick="go('products')">Products</a>
         <a onclick="go('services')">Services</a>
         <a onclick="go('gallery')">Gallery</a>
+        <a onclick="go('staff')">Our Staff</a>
       </div>
       <div class="footer-col">
         <h4>Products</h4>
@@ -1175,15 +1459,16 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
         <p>Chak Qazi, Sialkot, Pakistan</p>
       </div>
     </div>
-  <div class="footer-bottom">
-  <span>© 2025 Nusrat O Rehmat Traders. All Rights Reserved.</span>
-  <span style="display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,241,232,.4);line-height:1;height:20px;">
-    <span style="display:inline-flex;align-items:center;line-height:1;">Designed by:</span>
-    <img src="photo.png" alt="Beijing" style="width:20px;height:20px;object-fit:contain;background:transparent;border:none;outline:none;display:block;flex-shrink:0;">
-    <span style="display:inline-flex;align-items:center;line-height:1;">Beijing</span>
-  </span>
-  <span>Made in Sialkot · Pakistan</span>
-</div>
+    <div class="footer-bottom">
+      <span>© 2025 Nusrat O Rehmat Traders. All Rights Reserved.</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,241,232,.4);line-height:1;height:20px;">
+        <span style="display:inline-flex;align-items:center;line-height:1;">Designed by:</span>
+        <img src="photo.png" alt="Beijing" style="width:20px;height:20px;object-fit:contain;background:transparent;border:none;outline:none;display:block;flex-shrink:0;">
+        <span style="display:inline-flex;align-items:center;line-height:1;">Beijing</span>
+      </span>
+      <span>Made in Sialkot · Pakistan</span>
+    </div>
+  </div>
 </footer>
 
 </main>
@@ -1202,666 +1487,487 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 
 <script>
 /* ============================================================
-   WEB3FORMS CONFIG
+   CONFIG
    ============================================================ */
 const WEB3FORMS_KEY = "7741bc99-d503-40c5-993e-142cdab50f2e";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 /* ============================================================
-   UTILITY FUNCTIONS
+   CLOCK
    ============================================================ */
 function updateClock(){
   const el = document.getElementById('liveClock');
   if(!el) return;
   const now = new Date();
-  el.textContent = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+  el.textContent = now.toLocaleTimeString('en-GB', {hour12:false});
 }
 setInterval(updateClock, 1000);
 updateClock();
 
-window.addEventListener('scroll', ()=>{
-  const sp = document.getElementById('sidePanel');
-  if(sp) sp.classList.toggle('show', window.scrollY > 400);
-});
-
-function formatPrice(n){
-  return 'Rs ' + Math.round(Number(n) || 0).toLocaleString('en-PK');
-}
-
 /* ============================================================
-   DEFAULT DATA
+   PRODUCTS DATA
    ============================================================ */
-const DEFAULT_PRODUCTS = [
-  {"id":1,"name":"Custom Team Jersey","cat":"Team Uniforms","price":1800,"img":"images/P01.png","desc":"Custom-designed team jersey with your logo, colors, and player names.","available":true},
-  {"id":2,"name":"Sublimated Sports Jersey","cat":"Team Uniforms","price":1900,"img":"images/P02.png","desc":"Full sublimation printed jersey with unlimited color options.","available":true},
-  {"id":3,"name":"Pro Training Jersey","cat":"Team Uniforms","price":1850,"img":"images/P03.png","desc":"Lightweight training jersey for practice sessions.","available":true},
-  {"id":4,"name":"Cricket Team Jersey","cat":"Team Uniforms","price":1950,"img":"images/P04.png","desc":"Cricket team jersey with collar and moisture-wicking fabric.","available":true},
-  {"id":5,"name":"Athletic Performance Tee","cat":"Athletic Wear","price":1800,"img":"images/P05.png","desc":"Breathable athletic t-shirt for training and casual wear.","available":true},
-  {"id":6,"name":"Running Shorts Pro","cat":"Athletic Wear","price":4499,"img":"images/P06.png","desc":"Lightweight running shorts with side pockets.","available":true},
-  {"id":7,"name":"Sports Hoodie","cat":"Athletic Wear","price":9799,"img":"images/P07.png","desc":"Premium sports hoodie with moisture-wicking technology.","available":true},
-  {"id":8,"name":"Athletic Tank Top","cat":"Athletic Wear","price":4799,"img":"images/P08.png","desc":"Breathable athletic tank top.","available":true},
-  {"id":9,"name":"Gym Compression Top","cat":"Gym Apparel","price":7899,"img":"images/P09.png","desc":"High-performance compression top.","available":true},
-  {"id":10,"name":"Gym Training Shorts","cat":"Gym Apparel","price":5599,"img":"images/P10.png","desc":"Durable training shorts with stretch fabric.","available":true},
-  {"id":11,"name":"Gym Stringer Vest","cat":"Gym Apparel","price":4999,"img":"images/P11.png","desc":"Classic gym stringer vest.","available":true},
-  {"id":12,"name":"Tracksuit Pro","cat":"Tracksuits","price":11799,"img":"images/P12.png","desc":"Comfortable tracksuit for training and casual wear.","available":true},
-  {"id":13,"name":"Warm-Up Tracksuit","cat":"Tracksuits","price":10699,"img":"images/P13.png","desc":"Lightweight warm-up tracksuit.","available":true},
-  {"id":14,"name":"Sports Windbreaker","cat":"Tracksuits","price":8999,"img":"images/P14.png","desc":"Lightweight windbreaker jacket.","available":true},
-  {"id":15,"name":"Cricket Whites Set","cat":"Cricket Wear","price":12699,"img":"images/P15.png","desc":"Complete cricket whites set.","available":true},
-  {"id":16,"name":"Cricket Practice Kit","cat":"Cricket Wear","price":9799,"img":"images/P16.png","desc":"Complete practice kit.","available":true},
-  {"id":17,"name":"Football Team Kit","cat":"Football Wear","price":9199,"img":"images/P17.png","desc":"Complete football kit.","available":true},
-  {"id":18,"name":"Goalkeeper Jersey","cat":"Football Wear","price":9799,"img":"images/P18.png","desc":"Padded goalkeeper jersey.","available":true},
-  {"id":19,"name":"Football Training Bib","cat":"Football Wear","price":3399,"img":"images/P19.png","desc":"Lightweight training bib.","available":true},
-  {"id":20,"name":"Football Away Kit","cat":"Football Wear","price":8699,"img":"images/P20.png","desc":"Away kit with contrasting colors.","available":true},
-  {"id":21,"name":"Motorbike Suit","cat":"Motorbike Wear","price":55999,"img":"images/p21.png","desc":"Premium motorbike racing suit with jacket and pants, designed for maximum protection, comfort and style.","available":true}
-]
-
-/* ============================================================
-   CATEGORIES
-   ============================================================ */
-const CATEGORIES = [
-  {key:'Team Uniforms',  name:'Team Uniforms',   sub:'Custom jerseys with your logo', img:'images/uniforms.jfif',  tag:'Popular', size:'half'},
-  {key:'Athletic Wear',  name:'Athletic Wear',   sub:'Tees & Shorts',                 img:'images/Athletic.jfif',  tag:'',        size:'norm'},
-  {key:'Gym Apparel',    name:'Gym Apparel',     sub:'Compression & Training',        img:'images/Gym.jfif',       tag:'',        size:'norm'},
-  {key:'Motorbike Wear', name:'Motorbike Suits', sub:'Racing Suits & Jackets',        img:'images/Motorbike.jfif', tag:'New',     size:'tall'},
-  {key:'Cricket Wear',   name:'Cricket Wear',    sub:'Whites & Colored Kits',         img:'images/Cricket.jfif',   tag:'',        size:'norm'},
-  {key:'Football Wear',  name:'Football Wear',   sub:'Home & Away Kits',              img:'images/Football.jfif',  tag:'',        size:'norm'},
-  {key:'Tracksuits',     name:'Tracksuits',      sub:'Warm-Up & Casual',              img:'images/Tracksuit.jfif', tag:'',        size:'third'}
+const PRODUCTS = [
+  {id:1, name:'Pro Team Jersey', cat:'Custom Jerseys', price:2500, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80', desc:'Premium breathable polyester jersey with full sublimation print. Custom logos, names and numbers included.', specs:['Moisture-wicking fabric','Sublimation printing','Custom sizes S-XXL','Full team customization']},
+  {id:2, name:'Cricket Team Kit', cat:'Cricket Wear', price:4500, img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80', desc:'Complete cricket uniform set with shirt and trouser. Designed for long match days with comfortable stretch fabric.', specs:['Shirt + Trouser set','Breathable polyester','Collar or round neck','Custom team design']},
+  {id:3, name:'Football Kit', cat:'Football Wear', price:3200, img:'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80', desc:'Full football kit with jersey, shorts and socks. Lightweight and durable for peak performance on the field.', specs:['Jersey + Shorts + Socks','Quick-dry fabric','Reinforced stitching','Sublimation print']},
+  {id:4, name:'Athletic Training Top', cat:'Athletic Wear', price:2200, img:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80', desc:'Lightweight training top perfect for gym, running and workouts. Stretch fit for full mobility.', specs:['Stretch fabric','Breathable mesh panels','Reflective details','Unisex fit']},
+  {id:5, name:'Gym Performance Set', cat:'Gym Apparel', price:3500, img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80', desc:'Complete gym set including tank top and shorts. Engineered for intense workouts and maximum comfort.', specs:['Tank + Shorts','4-way stretch','Moisture-wicking','Custom branding available']},
+  {id:6, name:'Motorbike Racing Suit', cat:'Motorbike Wear', price:12500, img:'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80', desc:'Professional-grade motorbike racing suit with protective padding. Leather and Cordura construction for maximum safety.', specs:['Leather + Cordura','Protective armor pads','Full zip closure','Custom racing design']},
+  {id:7, name:'Pro Tracksuit', cat:'Tracksuits', price:4200, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80', desc:'Premium tracksuit set — jacket and trousers. Perfect for team travel, warm-ups and casual wear.', specs:['Jacket + Trouser','Fleece-lined option','Zip pockets','Custom team logo']},
+  {id:8, name:'Team Uniform Set', cat:'Team Uniforms', price:5500, img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80', desc:'Complete team uniform package. Shirts, shorts, socks — all matching with your colors and logo.', specs:['Full set included','Custom colors','Logo embroidery or print','Bulk pricing available']},
+  {id:9, name:'Custom Cricket Bat Cover', cat:'Cricket Wear', price:1800, img:'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80', desc:'Durable cricket bat cover with padded protection. Custom logo placement available for brands.', specs:['Padded protection','Custom logo print','Full size','Zip closure']},
+  {id:10, name:'Football Training Vest', cat:'Football Wear', price:1500, img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80', desc:'Lightweight training bib/vest. Ideal for team drills, practice sessions and academy training.', specs:['Mesh breathable fabric','One size fits all','Custom colors','Team logo print']},
+  {id:11, name:'Athletic Shorts', cat:'Athletic Wear', price:1600, img:'https://images.unsplash.com/photo-1591970216725-3c9e3a8f3b3a?w=600&q=80', desc:'Performance athletic shorts with side pockets and elastic waistband. Perfect for training and casual wear.', specs:['Quick-dry polyester','Side pockets','Elastic waistband','Custom prints']},
+  {id:12, name:'Gym T-Shirt', cat:'Gym Apparel', price:1400, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80', desc:'Soft cotton-blend gym t-shirt. Comfortable for workout and everyday wear. Custom logo and text prints.', specs:['Cotton-poly blend','Breathable','Sizes S-XXL','Custom print']}
 ];
 
-/* ============================================================
-   STATE
-   ============================================================ */
-let PRODUCTS = [];
-let GALLERY = [];
-let activeFilter = 'all';
-
-/* ============================================================
-   DATA LOADING
-   ============================================================ */
-async function loadProducts(){
-  try{
-    const res = await fetch('products.json?v=' + Date.now());
-    if(res.ok){
-      const data = await res.json();
-      if(Array.isArray(data) && data.length > 0){
-        PRODUCTS = data;
-        return;
-      }
-    }
-  }catch(e){}
-  try{
-    const saved = JSON.parse(localStorage.getItem('nusratProducts') || 'null');
-    if(Array.isArray(saved) && saved.length > 0){ PRODUCTS = saved; return; }
-  }catch(e){}
-  PRODUCTS = [...DEFAULT_PRODUCTS];
-}
-
-function buildGalleryFromProducts(){
-  GALLERY = PRODUCTS.map(p => ({ cat: p.cat, img: p.img, name: p.name }));
-}
+const CATEGORIES = ['Custom Jerseys','Team Uniforms','Athletic Wear','Gym Apparel','Motorbike Wear','Cricket Wear','Football Wear','Tracksuits'];
 
 /* ============================================================
    NAVIGATION
    ============================================================ */
 function go(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const t = document.getElementById('page-'+page);
-  if(t) t.classList.add('active');
-  document.querySelectorAll('.side-item').forEach(a=>{
-    a.classList.toggle('active', a.dataset.page===page);
-  });
-  document.querySelectorAll('.mobile-nav .mn-item').forEach(a=>{
-    a.classList.toggle('active', a.dataset.page===page);
-  });
+  const target = document.getElementById('page-' + page);
+  if(!target){ console.warn('Page not found:', page); return; }
+  target.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(page==='cart') renderCart();
-  if(page==='checkout') renderCheckout();
-  if(page==='products') renderProducts();
-  if(page==='home') renderHome();
-  if(page==='gallery') renderGallery();
-  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>io.observe(el)), 100);
+
+  document.querySelectorAll('.side-item, .mn-item').forEach(el=>{
+    el.classList.toggle('active', el.dataset.page === page);
+  });
+
+  if(page === 'products') renderProducts();
+  if(page === 'cart') renderCart();
+  if(page === 'checkout') renderCheckout();
+  initReveal();
 }
 
 function filterAndGo(cat){
-  activeFilter = cat;
   go('products');
-  setTimeout(renderProducts, 50);
+  setTimeout(()=>{
+    const cb = document.querySelector(`#filterList input[data-cat="${cat}"]`);
+    if(cb){ document.querySelectorAll('#filterList input').forEach(i=>i.checked=false); cb.checked=true; renderProducts(); }
+  }, 150);
 }
 
 /* ============================================================
-   RENDER HOME
+   REVEAL ANIMATION
    ============================================================ */
-function renderHome(){
-  const ca = document.getElementById('catAsym');
-  if(ca){
-    ca.innerHTML = CATEGORIES.map((c,i)=>`
-      <div class="cat-card-asym ${c.size}" onclick="filterAndGo('${c.key}')">
-        <img src="${c.img}" alt="${c.name}" onerror="this.onerror=null;this.src='images/uniforms.jfif'">
-        <div class="ca-info">
-          <div class="ca-num">/ 0${i+1}</div>
-          ${c.tag?`<div class="ca-tag">${c.tag}</div>`:''}
-          <h3>${c.name}</h3>
-          <p>${c.sub}</p>
-          <div class="ca-cta">Explore <i class="fas fa-arrow-right"></i></div>
-        </div>
+let revealObserver;
+function initReveal(){
+  if(revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+}
+initReveal();
+
+/* ============================================================
+   HOME — CATEGORIES (asymmetric grid)
+   ============================================================ */
+function renderCategories(){
+  const wrap = document.getElementById('catAsym');
+  if(!wrap) return;
+  const catImgs = {
+    'Custom Jerseys':'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80',
+    'Team Uniforms':'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&q=80',
+    'Athletic Wear':'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80',
+    'Gym Apparel':'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
+    'Motorbike Wear':'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80',
+    'Cricket Wear':'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&q=80',
+    'Football Wear':'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&q=80',
+    'Tracksuits':'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80'
+  };
+  const sizes = ['wide','norm','third','half','wide','third','norm','half'];
+  wrap.innerHTML = CATEGORIES.map((c,i)=>{
+    const cls = sizes[i % sizes.length];
+    return `<div class="cat-card-asym ${cls}" onclick="filterAndGo('${c}')">
+      <img src="${catImgs[c]||''}" alt="${c}" onerror="this.style.display='none'">
+      <div class="ca-info">
+        <div class="ca-num">0${i+1}</div>
+        <div class="ca-tag">Collection</div>
+        <h3>${c}</h3>
+        <p>Custom-made to your specs</p>
+        <span class="ca-cta">Explore <i class="fas fa-arrow-right"></i></span>
       </div>
-    `).join('');
-  }
-  const sg = document.getElementById('splitGallery');
-  if(sg && PRODUCTS.length >= 3){
-    const f = PRODUCTS[0], s1 = PRODUCTS[8], s2 = PRODUCTS[1];
-    sg.innerHTML = `
-      <div class="split-main" onclick="openProduct(${f.id})">
-        <img src="${f.img}" alt="${f.name}">
-        <div class="sp-info">
-          <div class="sp-tag">Featured Product</div>
-          <h3>${f.name}</h3>
-          <p>${f.desc}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn btn-gold" onclick="event.stopPropagation();openProduct(${f.id})">View <i class="fas fa-arrow-right"></i></button>
-            <button class="btn btn-outline" onclick="event.stopPropagation();addToCart(${f.id})"><i class="fas fa-plus"></i> Add</button>
-          </div>
-        </div>
-      </div>
-      <div class="split-side">
-        <div class="split-item" onclick="openProduct(${s1.id})">
-          <img src="${s1.img}" alt="${s1.name}">
-          <div class="si-info"><div class="si-cat">${s1.cat}</div><h4>${s1.name}</h4><div class="si-price">${formatPrice(s1.price)}</div></div>
-        </div>
-        <div class="split-item" onclick="openProduct(${s2.id})">
-          <img src="${s2.img}" alt="${s2.name}">
-          <div class="si-info"><div class="si-cat">${s2.cat}</div><h4>${s2.name}</h4><div class="si-price">${formatPrice(s2.price)}</div></div>
-        </div>
-      </div>
-    `;
-  }
-  const fl = document.getElementById('featList');
-  if(fl){
-    fl.innerHTML = PRODUCTS.slice(2, 8).map((p, i)=>`
-      <div class="feat-row" onclick="openProduct(${p.id})">
-        <div class="fr-num">/ 0${i+3}</div>
-        <div class="fr-img"><img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.style.display='none'"></div>
-        <div class="fr-name">${p.name}</div>
-        <div class="fr-cat">${p.cat}</div>
-        <div class="fr-price">${formatPrice(p.price)}</div>
-        <div class="fr-arr"><i class="fas fa-arrow-right"></i></div>
-      </div>
-    `).join('');
-  }
+    </div>`;
+  }).join('');
 }
 
 /* ============================================================
-   RENDER PRODUCTS PAGE
+   HOME — SPLIT GALLERY
    ============================================================ */
-function productCardHTML(p){
-  return `
+function renderSplitGallery(){
+  const wrap = document.getElementById('splitGallery');
+  if(!wrap) return;
+  const p = PRODUCTS.slice(0,3);
+  wrap.innerHTML = `
+    <div class="split-main" onclick="openProduct(${p[0].id})">
+      <img src="${p[0].img}" alt="${p[0].name}" onerror="this.style.display='none'">
+      <div class="sp-info">
+        <span class="sp-tag">Featured</span>
+        <h3>${p[0].name}</h3>
+        <p>${p[0].desc}</p>
+        <span class="ca-cta" style="opacity:1;transform:none">Shop Now <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+    <div class="split-side">
+      <div class="split-item" onclick="openProduct(${p[1].id})">
+        <img src="${p[1].img}" alt="${p[1].name}" onerror="this.style.display='none'">
+        <div class="si-info"><div class="si-cat">${p[1].cat}</div><h4>${p[1].name}</h4><div class="si-price">Rs ${p[1].price.toLocaleString()}</div></div>
+      </div>
+      <div class="split-item" onclick="openProduct(${p[2].id})">
+        <img src="${p[2].img}" alt="${p[2].name}" onerror="this.style.display='none'">
+        <div class="si-info"><div class="si-cat">${p[2].cat}</div><h4>${p[2].name}</h4><div class="si-price">Rs ${p[2].price.toLocaleString()}</div></div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   HOME — FEATURED LIST
+   ============================================================ */
+function renderFeatList(){
+  const wrap = document.getElementById('featList');
+  if(!wrap) return;
+  wrap.innerHTML = PRODUCTS.slice(3,8).map((p,i)=>`
+    <div class="feat-row" onclick="openProduct(${p.id})">
+      <div class="fr-num">0${i+1}</div>
+      <div class="fr-img"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"></div>
+      <div class="fr-name">${p.name}</div>
+      <div class="fr-cat">${p.cat}</div>
+      <div class="fr-price">Rs ${p.price.toLocaleString()}</div>
+      <div class="fr-arr"><i class="fas fa-arrow-right"></i></div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   PRODUCTS PAGE
+   ============================================================ */
+function renderFilterList(){
+  const wrap = document.getElementById('filterList');
+  if(!wrap) return;
+  wrap.innerHTML = CATEGORIES.map(c=>`
+    <label><input type="checkbox" data-cat="${c}" onchange="renderProducts()"> ${c}</label>
+  `).join('');
+}
+function renderProducts(){
+  renderFilterList();
+  const grid = document.getElementById('prodGrid');
+  if(!grid) return;
+  const checked = [...document.querySelectorAll('#filterList input:checked')].map(i=>i.dataset.cat);
+  const list = checked.length ? PRODUCTS.filter(p=>checked.includes(p.cat)) : PRODUCTS;
+  grid.innerHTML = list.map(p=>`
     <div class="prod-item" onclick="openProduct(${p.id})">
       <div class="pi-img">
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
         <button class="pi-add" onclick="event.stopPropagation();addToCart(${p.id})"><i class="fas fa-plus"></i></button>
       </div>
       <div class="pi-info">
         <div class="cat">${p.cat}</div>
         <h4>${p.name}</h4>
-        <div class="price">${formatPrice(p.price)}</div>
+        <div class="price">Rs ${p.price.toLocaleString()}</div>
       </div>
-    </div>
-  `;
+    </div>`).join('');
 }
-
-function renderProducts(){
-  const grid = document.getElementById('prodGrid');
-  const fl = document.getElementById('filterList');
-  if(!grid || !fl) return;
-  const cats = ['all', ...new Set(PRODUCTS.map(p=>p.cat))];
-  fl.innerHTML = cats.map(c=>`<label><input type="checkbox" ${activeFilter===c?'checked':''} onchange="setFilter('${c}')"><span>${c==='all'?'All Products':c}</span></label>`).join('');
-  const list = activeFilter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeFilter);
-  grid.innerHTML = list.map(p=>productCardHTML(p)).join('');
-}
-
-function setFilter(c){ activeFilter = c; renderProducts(); }
 
 /* ============================================================
    PRODUCT DETAIL
    ============================================================ */
+let currentProduct = null;
 function openProduct(id){
   const p = PRODUCTS.find(x=>x.id===id);
   if(!p) return;
+  currentProduct = p;
   const wrap = document.getElementById('pdSplit');
   wrap.innerHTML = `
-    <div class="pd-image"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="pd-image"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"></div>
     <div class="pd-info">
       <div class="eyebrow">${p.cat}</div>
       <h1>${p.name}</h1>
-      <div class="price">${formatPrice(p.price)}</div>
-      <p class="desc">${p.desc || 'Premium quality custom sportswear.'}</p>
+      <div class="price">Rs ${p.price.toLocaleString()}</div>
+      <p class="desc">${p.desc}</p>
       <div class="specs">
-        <div class="sp"><i class="fas fa-palette"></i> Custom Design</div>
-        <div class="sp"><i class="fas fa-tshirt"></i> Premium Fabric</div>
-        <div class="sp"><i class="fas fa-truck"></i> Fast Delivery</div>
-        <div class="sp"><i class="fas fa-comments"></i> Direct Support</div>
+        ${p.specs.map(s=>`<div class="sp"><i class="fas fa-check"></i> ${s}</div>`).join('')}
       </div>
-      <div class="sizes" id="sizeOptions">
-        <button type="button" class="active" onclick="selectSize(this)">S</button>
-        <button type="button" onclick="selectSize(this)">M</button>
-        <button type="button" onclick="selectSize(this)">L</button>
-        <button type="button" onclick="selectSize(this)">XL</button>
-        <button type="button" onclick="selectSize(this)">XXL</button>
+      <div class="sizes">
+        ${['S','M','L','XL','XXL'].map(s=>`<button onclick="selectSize(this)">${s}</button>`).join('')}
       </div>
-      <div class="qty-row"><div class="qty-box"><button type="button" onclick="pdQtyChange(-1)">−</button><span id="pdQty">1</span><button type="button" onclick="pdQtyChange(1)">+</button></div></div>
+      <div class="qty-row">
+        <div class="qty-box">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="pdQty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
       <div class="actions">
-        <button class="btn btn-primary" onclick="addToCartWithSize(${p.id})"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
-        <button class="btn btn-ghost" onclick="buyNow(${p.id})">Buy Now</button>
+        <button class="btn btn-gold" onclick="addToCart(${p.id})"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+        <a class="btn btn-outline" href="https://wa.me/923333939888?text=Hi%2C%20I%20want%20to%20order%20${encodeURIComponent(p.name)}" target="_blank" style="color:var(--ink);border-color:var(--ink);background:transparent"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
       </div>
-    </div>
-  `;
+    </div>`;
   go('product-detail');
 }
-
 function selectSize(btn){
-  document.querySelectorAll('#sizeOptions button').forEach(b=>b.classList.remove('active'));
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 }
-
-function getSelectedSize(){
-  const active = document.querySelector('#sizeOptions button.active');
-  return active ? active.textContent.trim() : 'M';
-}
-
-function addToCartWithSize(id){
-  const qty = parseInt(document.getElementById('pdQty').textContent) || 1;
-  const size = getSelectedSize();
-  addToCart(id, qty, size);
-}
-
-function buyNow(id){
-  const qty = parseInt(document.getElementById('pdQty').textContent) || 1;
-  const size = getSelectedSize();
-  addToCart(id, qty, size);
-  go('cart');
-}
-
-function pdQtyChange(d){
+function changeQty(delta){
   const el = document.getElementById('pdQty');
   if(!el) return;
-  let v = parseInt(el.textContent) + d;
-  if(v<1) v=1;
+  let v = parseInt(el.textContent) + delta;
+  if(v < 1) v = 1;
   el.textContent = v;
 }
 
 /* ============================================================
    GALLERY
    ============================================================ */
-function renderGallery(filter){
-  if(filter === undefined) filter = 'all';
-  const grid = document.getElementById('galleryMasonry');
-  if(!grid) return;
-  const list = filter==='all' ? GALLERY : GALLERY.filter(g=>g.cat===filter);
-  if(list.length === 0){
-    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">No items in this category yet.</p>`;
-    return;
-  }
-  grid.innerHTML = list.map((g, i)=>{
-    let cls = '';
-    if(i % 6 === 0) cls = 'tall';
-    else if(i % 6 === 3) cls = 'wide';
-    return `<div class="gal-item ${cls}"><img src="${g.img}" alt="${g.name}" loading="lazy" onerror="this.onerror=null;this.src='images/P01.png'"></div>`;
-  }).join('');
-}
-
-function filterGallery(el, cat){
-  document.querySelectorAll('.gallery-tabs button').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderGallery(cat);
+function renderGallery(){
+  const wrap = document.getElementById('galleryMasonry');
+  if(!wrap) return;
+  const imgs = [
+    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80',
+    'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80',
+    'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80',
+    'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80',
+    'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80',
+    'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80',
+    'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80',
+    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+    'https://images.unsplash.com/photo-1591970216725-3c9e3a8f3b3a?w=600&q=80',
+    'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80',
+    'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80',
+    'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80'
+  ];
+  const tall = [1,4,7,10];
+  wrap.innerHTML = imgs.map((src,i)=>`
+    <div class="gal-item ${tall.includes(i)?'tall':''}"><img src="${src}" alt="Gallery ${i+1}" onerror="this.style.display='none'"></div>
+  `).join('');
 }
 
 /* ============================================================
    CART
    ============================================================ */
-function getCart(){
-  try{ return JSON.parse(localStorage.getItem('nusratCart')||'[]'); }
-  catch(e){ return []; }
-}
-function saveCart(cart){
-  localStorage.setItem('nusratCart', JSON.stringify(cart));
-  updateCartBadge();
-}
+let cart = JSON.parse(localStorage.getItem('nor_cart') || '[]');
+function saveCart(){ localStorage.setItem('nor_cart', JSON.stringify(cart)); updateCartBadge(); }
 function updateCartBadge(){
-  const cart = getCart();
-  const count = cart.reduce((s,i)=>s+(i.qty||1),0);
-  const el = document.getElementById('cartBadge');
-  if(el) el.textContent = count;
-  const el2 = document.getElementById('mobileCartBadge');
-  if(el2) el2.textContent = count;
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  const b1 = document.getElementById('cartBadge');
+  const b2 = document.getElementById('mobileCartBadge');
+  if(b1) b1.textContent = total;
+  if(b2) b2.textContent = total;
 }
-
-function addToCart(id, qty, size){
-  if(qty === undefined) qty = 1;
-  if(size === undefined) size = 'M';
+function addToCart(id){
   const p = PRODUCTS.find(x=>x.id===id);
   if(!p) return;
-  let cart = getCart();
-  const ex = cart.find(i=>i.id===id && i.size===size);
-  if(ex){ ex.qty += qty; }
-  else { cart.push({id:p.id, name:p.name, price:p.price, img:p.img, cat:p.cat, size:size, qty:qty}); }
-  saveCart(cart);
-  showToast(`Added to cart (${size})`);
+  const qty = parseInt(document.getElementById('pdQty')?.textContent || 1);
+  const sizeBtn = document.querySelector('.pd-info .sizes button.active');
+  const size = sizeBtn ? sizeBtn.textContent : 'M';
+  const existing = cart.find(i=>i.id===id && i.size===size);
+  if(existing) existing.qty += qty;
+  else cart.push({id, name:p.name, cat:p.cat, price:p.price, img:p.img, size, qty});
+  saveCart();
+  toast(`Added ${p.name} to cart`);
 }
-
-function removeFromCart(id, size){
-  let cart = getCart();
-  cart = cart.filter(i => !(i.id===id && i.size===size));
-  saveCart(cart);
-  renderCart();
+function changeCartQty(idx, delta){
+  if(!cart[idx]) return;
+  cart[idx].qty += delta;
+  if(cart[idx].qty < 1) cart.splice(idx,1);
+  saveCart(); renderCart();
 }
-
-function changeQty(id, size, d){
-  let cart = getCart();
-  const it = cart.find(i => i.id===id && i.size===size);
-  if(!it) return;
-  it.qty += d;
-  if(it.qty<=0) cart = cart.filter(i => !(i.id===id && i.size===size));
-  saveCart(cart);
-  renderCart();
+function removeCartItem(idx){
+  cart.splice(idx,1);
+  saveCart(); renderCart();
 }
-
 function renderCart(){
   const wrap = document.getElementById('cartWrap');
   if(!wrap) return;
-  const cart = getCart();
-  if(cart.length===0){
-    wrap.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-bag"></i><h2>Your cart is empty.</h2><p>Add some products to get started.</p><button class="btn btn-primary" onclick="go('products')">Browse Products <i class="fas fa-arrow-right"></i></button></div>`;
+  if(!cart.length){
+    wrap.innerHTML = `<div class="empty-cart">
+      <i class="fas fa-shopping-bag"></i>
+      <h2>Your cart is empty</h2>
+      <p>Browse our collection and add your favourites.</p>
+      <button class="btn btn-primary" onclick="go('products')">Shop Collection <i class="fas fa-arrow-right"></i></button>
+    </div>`;
     return;
   }
-  let subtotal = 0;
-  const itemsHTML = cart.map(it=>{
-    subtotal += it.price * it.qty;
-    return `
-      <div class="cart-line">
-        <div class="cl-img"><img src="${it.img}" alt=""></div>
-        <div><div class="cl-name">${it.name}</div><div class="cl-cat">${it.cat} · Size: ${it.size || 'M'}</div></div>
-        <div class="cl-qty"><button onclick="changeQty(${it.id},'${it.size}',-1)">−</button><span>${it.qty}</span><button onclick="changeQty(${it.id},'${it.size}',1)">+</button></div>
-        <div class="cl-price">${formatPrice(it.price*it.qty)}</div>
-        <button class="cl-remove" onclick="removeFromCart(${it.id},'${it.size}')"><i class="fas fa-times"></i></button>
-      </div>
-    `;
-  }).join('');
-  const shipping = 1400;
-  const tax = subtotal * 0.1;
-  const total = subtotal + shipping + tax;
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
   wrap.innerHTML = `
     <div class="cart-items">
       <h1>Your <em>cart.</em></h1>
-      ${itemsHTML}
-      <button class="btn btn-ghost" style="margin-top:24px" onclick="go('products')"><i class="fas fa-arrow-left"></i> Continue Shopping</button>
+      ${cart.map((it,idx)=>`
+        <div class="cart-line">
+          <div class="cl-img"><img src="${it.img}" alt="${it.name}" onerror="this.style.display='none'"></div>
+          <div><div class="cl-name">${it.name}</div><div class="cl-cat">${it.cat} · Size ${it.size}</div></div>
+          <div class="cl-qty">
+            <button onclick="changeCartQty(${idx},-1)">−</button>
+            <span>${it.qty}</span>
+            <button onclick="changeCartQty(${idx},1)">+</button>
+          </div>
+          <div class="cl-price">Rs ${(it.price*it.qty).toLocaleString()}</div>
+          <button class="cl-remove" onclick="removeCartItem(${idx})"><i class="fas fa-trash"></i></button>
+        </div>`).join('')}
     </div>
     <div class="cart-side">
       <h2>Order <em>summary.</em></h2>
-      <div class="sum-line"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
-      <div class="sum-line"><span>Shipping</span><span>${formatPrice(shipping)}</span></div>
-      <div class="sum-line"><span>Tax</span><span>${formatPrice(tax)}</span></div>
-      <div class="sum-line total"><span>Total</span><span>${formatPrice(total)}</span></div>
+      <div class="sum-line"><span>Subtotal</span><span>Rs ${subtotal.toLocaleString()}</span></div>
+      <div class="sum-line"><span>Shipping</span><span>Rs 0</span></div>
+      <div class="sum-line"><span>Tax</span><span>Rs 0</span></div>
+      <div class="sum-line total"><span>Total</span><span>Rs ${subtotal.toLocaleString()}</span></div>
       <button class="checkout-btn" onclick="go('checkout')">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
-    </div>
-  `;
+    </div>`;
 }
 
 /* ============================================================
    CHECKOUT
    ============================================================ */
 function renderCheckout(){
-  const wrap = document.getElementById('checkoutItems');
-  if(!wrap) return;
-  const cart = getCart();
-  if(cart.length===0){
-    wrap.innerHTML = `<p style="color:rgba(245,241,232,.6);font-size:.82rem;margin-bottom:20px">Your cart is empty.</p>`;
-    document.getElementById('coSubtotal').textContent = 'Rs 0';
-    document.getElementById('coShipping').textContent = 'Rs 0';
-    document.getElementById('coTax').textContent = 'Rs 0';
-    document.getElementById('coTotal').textContent = 'Rs 0';
-    return;
-  }
-  let subtotal = 0;
-  wrap.innerHTML = cart.map(it=>{
-    subtotal += it.price * it.qty;
-    return `<div class="sum-item"><span>${it.name} <span class="qty">(${it.size||'M'}) × ${it.qty}</span></span><span>${formatPrice(it.price*it.qty)}</span></div>`;
-  }).join('');
-  const shipping = 1400;
-  const tax = subtotal * 0.1;
+  const items = document.getElementById('checkoutItems');
+  if(!items) return;
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shipping = 0;
+  const tax = 0;
   const total = subtotal + shipping + tax;
-  document.getElementById('coSubtotal').textContent = formatPrice(subtotal);
-  document.getElementById('coShipping').textContent = formatPrice(shipping);
-  document.getElementById('coTax').textContent = formatPrice(tax);
-  document.getElementById('coTotal').textContent = formatPrice(total);
+  items.innerHTML = cart.map(i=>`
+    <div class="sum-item"><span>${i.name} <span class="qty">×${i.qty}</span></span><span>Rs ${(i.price*i.qty).toLocaleString()}</span></div>
+  `).join('');
+  document.getElementById('coSubtotal').textContent = 'Rs ' + subtotal.toLocaleString();
+  document.getElementById('coShipping').textContent = 'Rs ' + shipping.toLocaleString();
+  document.getElementById('coTax').textContent = 'Rs ' + tax.toLocaleString();
+  document.getElementById('coTotal').textContent = 'Rs ' + total.toLocaleString();
 }
-
-async function placeOrder(e){
+function placeOrder(e){
   e.preventDefault();
-  const cart = getCart();
-  if(cart.length===0){ showToast('Cart is empty', true); return; }
+  if(!cart.length){ toast('Your cart is empty', true); return; }
   const form = e.target;
-  const btn = document.querySelector('.place-order-btn');
-  const orig = btn.innerHTML;
-  btn.innerHTML = 'Placing Order...';
-  btn.disabled = true;
-  const data = {
-    fullname: form.fullname.value, email: form.email.value, phone: form.phone.value,
-    company: form.company.value, address: form.address.value, city: form.city.value,
-    postal: form.postal.value, country: form.country.value, notes: form.notes.value, payment: form.payment.value
+  const data = Object.fromEntries(new FormData(form).entries());
+  const orderNum = 'NOR-' + Date.now().toString().slice(-6);
+  document.getElementById('orderNumber').textContent = orderNum;
+
+  const summary = cart.map(i=>`${i.name} (Size ${i.size}) x${i.qty} = Rs ${(i.price*i.qty).toLocaleString()}`).join('\n');
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    from_name: 'Nusrat O Rehmat Website — New Order',
+    subject: `New Order ${orderNum}`,
+    order_number: orderNum,
+    customer_name: data.fullname,
+    email: data.email,
+    phone: data.phone,
+    company: data.company || '',
+    address: data.address,
+    city: data.city,
+    postal: data.postal || '',
+    country: data.country,
+    notes: data.notes || '',
+    payment: data.payment,
+    order_items: summary,
+    total: document.getElementById('coTotal').textContent
   };
-  const items = cart.map(i=>`• ${i.name} (${i.size||'M'}) × ${i.qty} = ${formatPrice(i.price*i.qty)}`).join('\n');
-  const sub = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  const shipping = 1400;
-  const tax = sub * 0.1;
-  const total = sub + shipping + tax;
-  const orderId = 'NOR-' + Date.now().toString().slice(-6);
-  const orderDetails =
-    `Order ID: ${orderId}\n\nCustomer: ${data.fullname}\nEmail: ${data.email}\nPhone: ${data.phone}\nCompany: ${data.company || 'N/A'}\n\n` +
-    `Address:\n${data.address}\n${data.city}, ${data.postal}\n${data.country}\n\nPayment: ${data.payment}\nNotes: ${data.notes || 'N/A'}\n\n` +
-    `Items:\n${items}\n\nSubtotal: ${formatPrice(sub)}\nShipping: ${formatPrice(shipping)}\nTax: ${formatPrice(tax)}\nTotal: ${formatPrice(total)}`;
-  try {
-    const formData = new FormData();
-    formData.append('access_key', WEB3FORMS_KEY);
-    formData.append('subject', `New Order ${orderId} — ${data.fullname}`);
-    formData.append('from_name', 'Nusrat O Rehmat — Website Order');
-    formData.append('name', data.fullname);
-    formData.append('email', data.email);
-    formData.append('phone', data.phone);
-    formData.append('message', orderDetails);
-    const res = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: formData });
-    const result = await res.json();
-    if (result.success) {
-      saveCart([]);
-      document.getElementById('orderNumber').textContent = orderId;
-      go('success');
-    } else {
-      showToast('Order failed. Please try WhatsApp.', true);
-      btn.innerHTML = orig; btn.disabled = false;
-    }
-  } catch (err) {
-    showToast('Network error. Please try WhatsApp.', true);
-    btn.innerHTML = orig; btn.disabled = false;
-  }
+  fetch(WEB3FORMS_ENDPOINT, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(payload)
+  }).catch(()=>{});
+
+  cart = []; saveCart();
+  go('success');
 }
 
 /* ============================================================
    CONTACT FORM
    ============================================================ */
-async function submitContactWeb3(e){
+function submitContactWeb3(e){
   e.preventDefault();
   const form = e.target;
-  const btn = form.querySelector('button[type="submit"]');
-  const orig = btn.innerHTML;
-  btn.innerHTML = 'Sending...';
-  btn.disabled = true;
-  try {
-    const formData = new FormData(form);
-    const userSubject = formData.get('subject') || 'New Contact Message';
-    formData.set('subject', `Website Contact: ${userSubject}`);
-    const res = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: formData });
-    const result = await res.json();
-    if (result.success) {
-      showToast('Message sent! We\'ll reply within 24 hours.');
-      form.reset();
-    } else {
-      showToast('Failed to send. Please try WhatsApp.', true);
-    }
-  } catch (err) {
-    showToast('Network error. Please try WhatsApp.', true);
-  } finally {
-    btn.innerHTML = orig; btn.disabled = false;
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.access_key = WEB3FORMS_KEY;
+  data.from_name = 'Nusrat O Rehmat Website';
+  fetch(WEB3FORMS_ENDPOINT, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(data)
+  }).then(()=>{
+    toast('Message sent! We will reply within 24 hours.');
+    form.reset();
+  }).catch(()=>{
+    toast('Could not send. Please WhatsApp us instead.', true);
+  });
+}
+
+/* ============================================================
+   MUSIC
+   ============================================================ */
+let musicPlaying = false;
+function toggleMusic(){
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  const icon = document.getElementById('musicIcon');
+  if(!audio) return;
+  if(!musicPlaying){
+    audio.play().then(()=>{
+      musicPlaying = true;
+      btn.classList.add('playing');
+      icon.className = 'fas fa-volume-up';
+    }).catch(()=>{ toast('Music could not start', true); });
+  } else {
+    audio.pause();
+    musicPlaying = false;
+    btn.classList.remove('playing');
+    icon.className = 'fas fa-volume-mute';
   }
-  return false;
 }
 
 /* ============================================================
    TOAST
    ============================================================ */
 let toastTimer;
-function showToast(msg, err){
-  const t = document.getElementById('toast');
-  if(!t) return;
-  t.textContent = msg;
-  t.className = 'toast show' + (err ? ' err' : '');
+function toast(msg, isErr){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.toggle('err', !!isErr);
+  el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2800);
 }
 
 /* ============================================================
-   SCROLL EFFECTS
+   SCROLL PROGRESS + BACK TO TOP
    ============================================================ */
 window.addEventListener('scroll', ()=>{
+  const sc = document.documentElement.scrollTop;
   const h = document.documentElement.scrollHeight - window.innerHeight;
-  const sp = document.getElementById('scrollProgress');
-  if(sp) sp.style.width = (window.scrollY / h) * 100 + '%';
+  const p = h > 0 ? (sc/h)*100 : 0;
+  const bar = document.getElementById('scrollProgress');
+  if(bar) bar.style.width = p + '%';
   const bt = document.getElementById('backTop');
-  if(bt) bt.classList.toggle('show', window.scrollY > 400);
+  if(bt) bt.classList.toggle('show', sc > 400);
 });
 
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, {threshold: 0.15});
-
 /* ============================================================
-   MUSIC
+   INIT
    ============================================================ */
-let bgMusic, musicBtn, musicIcon;
-let musicStarted = false;
-
-function updateMusicIcon(){
-  if(!bgMusic || !musicIcon) return;
-  if(bgMusic.paused){
-    musicIcon.className = 'fas fa-volume-mute';
-    if(musicBtn){
-      musicBtn.classList.remove('playing');
-      musicBtn.title = 'Music OFF — Click to turn ON';
-    }
-  } else {
-    musicIcon.className = 'fas fa-volume-up';
-    if(musicBtn){
-      musicBtn.classList.add('playing');
-      musicBtn.title = 'Music ON — Click to turn OFF';
-    }
-  }
-}
-
-function playMusic(){
-  if(!bgMusic) return;
-  bgMusic.volume = 0.15;
-  const p = bgMusic.play();
-  if(p && p.then){
-    p.then(()=>{
-      musicStarted = true;
-      updateMusicIcon();
-      try{ localStorage.setItem('nusratMusic', 'on'); }catch(e){}
-      removeMusicListeners();
-    }).catch(err=>{
-      console.log('Autoplay blocked, waiting for user interaction:', err);
-    });
-  }
-}
-
-function toggleMusic(){
-  if(!bgMusic) return;
-  if(bgMusic.paused){
-    playMusic();
-    showToast('🎵 Music ON');
-  } else {
-    bgMusic.pause();
-    updateMusicIcon();
-    try{ localStorage.setItem('nusratMusic', 'off'); }catch(e){}
-    showToast('🔇 Music OFF');
-  }
-}
-
-function onUserInteraction(){
-  if(musicStarted) { removeMusicListeners(); return; }
-  let pref = 'on';
-  try { pref = localStorage.getItem('nusratMusic') || 'on'; } catch(e){}
-  if(pref === 'off'){ removeMusicListeners(); return; }
-  playMusic();
-}
-
-function removeMusicListeners(){
-  document.removeEventListener('click', onUserInteraction);
-  document.removeEventListener('touchstart', onUserInteraction);
-  document.removeEventListener('keydown', onUserInteraction);
-  document.removeEventListener('scroll', onUserInteraction);
-  document.removeEventListener('mousemove', onUserInteraction);
-  document.removeEventListener('pointerdown', onUserInteraction);
-}
-
-function initMusic(){
-  bgMusic = document.getElementById('bgMusic');
-  musicBtn = document.getElementById('musicBtn');
-  musicIcon = document.getElementById('musicIcon');
-  if(!bgMusic) return;
-
-  let pref = 'on';
-  try { pref = localStorage.getItem('nusratMusic') || 'on'; } catch(e){}
-
-  if(pref === 'off'){
-    updateMusicIcon();
-    return;
-  }
-
-  bgMusic.volume = 0.15;
-  const p = bgMusic.play();
-  if(p && p.then){
-    p.then(()=>{
-      musicStarted = true;
-      updateMusicIcon();
-    }).catch(()=>{
-      console.log('Autoplay blocked. Music will start on first interaction.');
-      document.addEventListener('click', onUserInteraction, { passive: true });
-      document.addEventListener('touchstart', onUserInteraction, { passive: true });
-      document.addEventListener('keydown', onUserInteraction, { passive: true });
-      document.addEventListener('scroll', onUserInteraction, { passive: true });
-      document.addEventListener('mousemove', onUserInteraction, { passive: true });
-      document.addEventListener('pointerdown', onUserInteraction, { passive: true });
-    });
-  }
-  updateMusicIcon();
-}
-
-/* ============================================================
-   APP INIT
-   ============================================================ */
-async function initializeApp(){
-  await loadProducts();
-  buildGalleryFromProducts();
-  renderHome();
+function initApp(){
+  renderCategories();
+  renderSplitGallery();
+  renderFeatList();
+  renderGallery();
   renderProducts();
-  renderGallery('all');
   updateCartBadge();
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  initMusic();
+  renderCart();
+  renderCheckout();
+  initReveal();
+
+  const panel = document.getElementById('sidePanel');
+  if(panel){
+    window.addEventListener('scroll', ()=>{
+      panel.classList.toggle('show', window.scrollY > 200);
+    });
+  }
 }
-
-document.addEventListener('DOMContentLoaded', initializeApp);
+document.addEventListener('DOMContentLoaded', initApp);
 </script>
-
 </body>
 </html>
