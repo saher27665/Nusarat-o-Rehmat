@@ -33,7 +33,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 .scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green),var(--gold-3));z-index:9999;width:0%;box-shadow:0 0 20px rgba(205,170,85,.6);transition:width .1s}
 
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:92px;background:#FAF8F2;z-index:1000;display:flex;flex-direction:column;align-items:center;padding:24px 0;transition:.4s;border-right:1px solid rgba(15,31,61,.06);box-shadow:2px 0 24px rgba(15,31,61,.04);overflow:hidden;}
-.sidebar::before{content:'';position:absolute;inset:0;background-image:url('images/vertical.png');background-size:140px auto;background-repeat:repeat;background-position:center top;opacity:0.30;pointer-events:none;z-index:0;}
+.sidebar::before{content:'';position:absolute;inset:0;background-image:url('images/vertical.png');background-size:140px auto;background-repeat:repeat;background-position:center center;opacity:0.30;pointer-events:none;z-index:0;}
 .sidebar .side-rail,.sidebar .side-footer{position:relative;z-index:2;}
 .side-rail{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center}
 .side-item{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#1B4D3E;font-size:1.05rem;cursor:pointer;transition:.3s;position:relative;background:transparent;border:1.5px solid transparent;}
@@ -479,7 +479,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
 .staff-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold));transform:scaleX(0);transform-origin:left;transition:.4s;z-index:3}
 .staff-card:hover::before{transform:scaleX(1)}
 .staff-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:transparent}
-.staff-card .sc-photo{width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,var(--cream),var(--cream-2));overflow:hidden;position:relative}
+.staff-card .sc-photo{width:100%;aspect-ratio:1/1;background:white;overflow:hidden;position:relative}
 .staff-card .sc-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:.7s;display:block}
 .staff-card:hover .sc-photo img{transform:scale(1.06)}
 .staff-card .sc-info{padding:22px 20px 24px;text-align:center}
@@ -1112,7 +1112,7 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
       <div class="staff-grid">
         <article class="staff-card" onclick="go('staff-zahid')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('staff-zahid')}">
           <div class="sc-photo">
-            <img src="images/staff-zahid.png" alt="Zahid Salman" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B1B36/CDAA55?text=Zahid+Salman'">
+            <img src="images/zahid-photo.jpg" alt="Zahid Salman" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B1B36/CDAA55?text=Zahid+Salman'">
           </div>
           <div class="sc-info">
             <h3>Zahid Salman</h3>
@@ -1594,19 +1594,30 @@ updateClock();
 /* ============================================================
    PRODUCTS DATA
    ============================================================ */
-const PRODUCTS = [
-  {id:1, name:'Pro Team Jersey', cat:'Custom Jerseys', price:2500, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80', desc:'Premium breathable polyester jersey with full sublimation print. Custom logos, names and numbers included.', specs:['Moisture-wicking fabric','Sublimation printing','Custom sizes S-XXL','Full team customization']},
-  {id:2, name:'Cricket Team Kit', cat:'Cricket Wear', price:4500, img:'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80', desc:'Complete cricket uniform set with shirt and trouser. Designed for long match days with comfortable stretch fabric.', specs:['Shirt + Trouser set','Breathable polyester','Collar or round neck','Custom team design']},
-  {id:3, name:'Football Kit', cat:'Football Wear', price:3200, img:'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600&q=80', desc:'Full football kit with jersey, shorts and socks. Lightweight and durable for peak performance on the field.', specs:['Jersey + Shorts + Socks','Quick-dry fabric','Reinforced stitching','Sublimation print']},
-  {id:4, name:'Athletic Training Top', cat:'Athletic Wear', price:2200, img:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80', desc:'Lightweight training top perfect for gym, running and workouts. Stretch fit for full mobility.', specs:['Stretch fabric','Breathable mesh panels','Reflective details','Unisex fit']},
-  {id:5, name:'Gym Performance Set', cat:'Gym Apparel', price:3500, img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80', desc:'Complete gym set including tank top and shorts. Engineered for intense workouts and maximum comfort.', specs:['Tank + Shorts','4-way stretch','Moisture-wicking','Custom branding available']},
-  {id:6, name:'Motorbike Racing Suit', cat:'Motorbike Wear', price:12500, img:'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80', desc:'Professional-grade motorbike racing suit with protective padding. Leather and Cordura construction for maximum safety.', specs:['Leather + Cordura','Protective armor pads','Full zip closure','Custom racing design']},
-  {id:7, name:'Pro Tracksuit', cat:'Tracksuits', price:4200, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80', desc:'Premium tracksuit set — jacket and trousers. Perfect for team travel, warm-ups and casual wear.', specs:['Jacket + Trouser','Fleece-lined option','Zip pockets','Custom team logo']},
-  {id:8, name:'Team Uniform Set', cat:'Team Uniforms', price:5500, img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80', desc:'Complete team uniform package. Shirts, shorts, socks — all matching with your colors and logo.', specs:['Full set included','Custom colors','Logo embroidery or print','Bulk pricing available']},
-  {id:9, name:'Custom Cricket Bat Cover', cat:'Cricket Wear', price:1800, img:'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80', desc:'Durable cricket bat cover with padded protection. Custom logo placement available for brands.', specs:['Padded protection','Custom logo print','Full size','Zip closure']},
-  {id:10, name:'Football Training Vest', cat:'Football Wear', price:1500, img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80', desc:'Lightweight training bib/vest. Ideal for team drills, practice sessions and academy training.', specs:['Mesh breathable fabric','One size fits all','Custom colors','Team logo print']},
-  {id:11, name:'Athletic Shorts', cat:'Athletic Wear', price:1600, img:'https://images.unsplash.com/photo-1591970216725-3c9e3a8f3b3a?w=600&q=80', desc:'Performance athletic shorts with side pockets and elastic waistband. Perfect for training and casual wear.', specs:['Quick-dry polyester','Side pockets','Elastic waistband','Custom prints']},
-  {id:12, name:'Gym T-Shirt', cat:'Gym Apparel', price:1400, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80', desc:'Soft cotton-blend gym t-shirt. Comfortable for workout and everyday wear. Custom logo and text prints.', specs:['Cotton-poly blend','Breathable','Sizes S-XXL','Custom print']}
+   const PRODUCTS = [
+  {id:1, name:'Pro Team Jersey', cat:'Custom Jerseys', price:2500, img:'images/P01.png', desc:'Premium breathable polyester jersey with full sublimation print. Custom logos, names and numbers included.', specs:['Moisture-wicking fabric','Sublimation printing','Custom sizes S-XXL','Full team customization']},
+
+  {id:2, name:'Cricket Team Kit', cat:'Cricket Wear', price:4500, img:'images/Cricket.jfif', desc:'Complete cricket uniform set with shirt and trouser. Designed for long match days with comfortable stretch fabric.', specs:['Shirt + Trouser set','Breathable polyester','Collar or round neck','Custom team design']},
+
+  {id:3, name:'Football Kit', cat:'Football Wear', price:3200, img:'images/Football.jfif', desc:'Full football kit with jersey, shorts and socks. Lightweight and durable for peak performance on the field.', specs:['Jersey + Shorts + Socks','Quick-dry fabric','Reinforced stitching','Sublimation print']},
+
+  {id:4, name:'Athletic Training Top', cat:'Athletic Wear', price:2200, img:'images/Athletic.jfif', desc:'Lightweight training top perfect for gym, running and workouts. Stretch fit for full mobility.', specs:['Stretch fabric','Breathable mesh panels','Reflective details','Unisex fit']},
+
+  {id:5, name:'Gym Performance Set', cat:'Gym Apparel', price:3500, img:'images/Gym.jfif', desc:'Complete gym set including tank top and shorts. Engineered for intense workouts and maximum comfort.', specs:['Tank + Shorts','4-way stretch','Moisture-wicking','Custom branding available']},
+
+  {id:6, name:'Motorbike Racing Suit', cat:'Motorbike Wear', price:12500, img:'images/Motorbike.jfif', desc:'Professional-grade motorbike racing suit with protective padding. Leather and Cordura construction for maximum safety.', specs:['Leather + Cordura','Protective armor pads','Full zip closure','Custom racing design']},
+
+  {id:7, name:'Pro Tracksuit', cat:'Tracksuits', price:4200, img:'images/Tracksuit.jfif', desc:'Premium tracksuit set — jacket and trousers. Perfect for team travel, warm-ups and casual wear.', specs:['Jacket + Trouser','Fleece-lined option','Zip pockets','Custom team logo']},
+
+  {id:8, name:'Team Uniform Set', cat:'Team Uniforms', price:5500, img:'images/uniforms.jfif', desc:'Complete team uniform package. Shirts, shorts, socks — all matching with your colors and logo.', specs:['Full set included','Custom colors','Logo embroidery or print','Bulk pricing available']},
+
+  {id:9, name:'Custom Cricket Bat Cover', cat:'Cricket Wear', price:1800, img:'images/Cricket.jfif', desc:'Durable cricket bat cover with padded protection. Custom logo placement available for brands.', specs:['Padded protection','Custom logo print','Full size','Zip closure']},
+
+  {id:10, name:'Football Training Vest', cat:'Football Wear', price:1500, img:'images/P19.png', desc:'Lightweight training bib/vest. Ideal for team drills, practice sessions and academy training.', specs:['Mesh breathable fabric','One size fits all','Custom colors','Team logo print']},
+
+  {id:11, name:'Athletic Shorts', cat:'Athletic Wear', price:1600, img:'images/P06.png', desc:'Performance athletic shorts with side pockets and elastic waistband. Perfect for training and casual wear.', specs:['Quick-dry polyester','Side pockets','Elastic waistband','Custom prints']},
+
+  {id:12, name:'Gym T-Shirt', cat:'Gym Apparel', price:1400, img:'images/P05.png', desc:'Soft cotton-blend gym t-shirt. Comfortable for workout and everyday wear. Custom logo and text prints.', specs:['Cotton-poly blend','Breathable','Sizes S-XXL','Custom print']}
 ];
 
 const CATEGORIES = ['Custom Jerseys','Team Uniforms','Athletic Wear','Gym Apparel','Motorbike Wear','Cricket Wear','Football Wear','Tracksuits'];
