@@ -722,6 +722,31 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
     font-size: .78rem !important;
   }
 }
+
+/* STAFF WORKFLOW & FAIR PAY */
+.staff-workflow{background:linear-gradient(135deg,#0B1B36 0%,#122A4A 58%,#17664D 150%);color:#F5F0E5;border-radius:22px;padding:clamp(24px,4vw,52px);margin-top:56px;position:relative;overflow:hidden}
+.staff-workflow:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(205,170,85,.18);border-radius:50%;right:-90px;top:-110px;box-shadow:0 0 0 35px rgba(205,170,85,.035),0 0 0 70px rgba(205,170,85,.025);pointer-events:none}
+.staff-workflow .label{color:#F0D98F}
+.staff-workflow h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;margin:12px 0 14px;color:#fff}
+.staff-workflow h2 em{color:#F0D98F}
+.staff-workflow .workflow-intro{max-width:760px;color:rgba(245,240,229,.78);line-height:1.8;margin-bottom:30px}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;z-index:1}
+.workflow-step{padding:22px 20px;border:1px solid rgba(240,217,143,.2);background:rgba(255,255,255,.055);border-radius:14px;min-height:170px}
+.workflow-step .step-no{font:600 .72rem 'JetBrains Mono',monospace;color:#F0D98F;letter-spacing:.12em;margin-bottom:15px}
+.workflow-step h3{font-size:1.02rem;color:#fff;margin-bottom:9px}
+.workflow-step p{font-size:.87rem;line-height:1.7;color:rgba(245,240,229,.75)}
+.staff-pay-panel{margin-top:18px;padding:clamp(22px,3vw,34px);background:#F5F0E5;color:#0B1B36;border-radius:16px;position:relative;z-index:1}
+.staff-pay-panel h3{font-family:'Playfair Display',serif;font-size:clamp(1.45rem,3vw,2rem);margin:8px 0 10px}
+.staff-pay-panel>p{color:#536071;line-height:1.75;max-width:900px}
+.pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.pay-item{background:#fff;border:1px solid rgba(11,27,54,.09);border-radius:12px;padding:18px}
+.pay-item i{color:#17664D;font-size:1.15rem;margin-bottom:12px}
+.pay-item h4{font-size:.94rem;margin-bottom:7px}
+.pay-item p{font-size:.83rem;line-height:1.65;color:#596575}
+.pay-note{font-size:.78rem!important;margin-top:18px;color:#596575!important;border-top:1px solid rgba(11,27,54,.12);padding-top:14px}
+@media(max-width:760px){.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pay-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.workflow-grid,.pay-grid{grid-template-columns:1fr}.workflow-step{min-height:0}.staff-workflow{border-radius:16px}}
+
 </style>
 </head>
 <body>
@@ -1154,6 +1179,36 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1
           </div>
         </article>
       </div>
+
+      <section class="staff-workflow reveal" aria-labelledby="workflow-heading">
+        <div class="label">Behind Every Product</div>
+        <h2 id="workflow-heading">How our <em>company works.</em></h2>
+        <p class="workflow-intro">Every order is completed through a coordinated process involving skilled workers, production supervisors and management. From preparing the fabric to packing the finished sportswear, each stage has a clear responsibility and is monitored to maintain quality and meet delivery commitments.</p>
+
+        <div class="workflow-grid">
+          <article class="workflow-step"><div class="step-no">STAGE 01</div><h3>Design &amp; Planning</h3><p>Customer requirements, artwork, sizes and quantities are reviewed. Designs and production details are confirmed before work begins.</p></article>
+          <article class="workflow-step"><div class="step-no">STAGE 02</div><h3>Fabric &amp; Cutting</h3><p>Suitable materials are selected, checked and measured. Fabric is then laid out and cut according to approved patterns and size specifications.</p></article>
+          <article class="workflow-step"><div class="step-no">STAGE 03</div><h3>Printing &amp; Branding</h3><p>Printing staff prepare and apply approved artwork, including sublimation and other required branding processes. Printed panels are checked for colour and placement.</p></article>
+          <article class="workflow-step"><div class="step-no">STAGE 04</div><h3>Stitching &amp; Assembly</h3><p>Skilled stitching workers join the cut panels, attach required components and complete garments according to the approved design and measurements.</p></article>
+          <article class="workflow-step"><div class="step-no">STAGE 05</div><h3>Finishing &amp; Quality Control</h3><p>Products are trimmed, measured and inspected for stitching, print quality, finishing and overall appearance. Any identified issue is sent for correction.</p></article>
+          <article class="workflow-step"><div class="step-no">STAGE 06</div><h3>Packing &amp; Dispatch</h3><p>Approved items are counted, packed and prepared for delivery. The team coordinates dispatch and keeps the order details organised.</p></article>
+        </div>
+
+        <div class="staff-pay-panel">
+          <div class="label">People &amp; Payroll</div>
+          <h3>Fair work. Clear compensation.</h3>
+          <p>We recognise the contribution of every person involved in production and daily operations. Compensation is determined by the nature of the role and the agreed working arrangement, with attendance and work records maintained to support clear and consistent payroll administration.</p>
+          <div class="pay-grid">
+            <div class="pay-item"><i class="fas fa-clock"></i><h4>Hourly-Based Work</h4><p>Where an hourly arrangement is agreed, workers are paid according to their recorded working hours and the agreed hourly rate.</p></div>
+            <div class="pay-item"><i class="fas fa-calendar-day"></i><h4>Daily-Based Work</h4><p>Workers engaged on a daily basis receive compensation according to the agreed daily rate and the days worked.</p></div>
+            <div class="pay-item"><i class="fas fa-clipboard-check"></i><h4>Task &amp; Production Work</h4><p>For specific tasks or production assignments, compensation may follow an agreed task-based or piece-rate arrangement, where applicable.</p></div>
+            <div class="pay-item"><i class="fas fa-user-tie"></i><h4>Staff &amp; Management</h4><p>Office, supervisory and management personnel are compensated according to their agreed employment terms and responsibilities.</p></div>
+            <div class="pay-item"><i class="fas fa-file-invoice-dollar"></i><h4>Attendance &amp; Records</h4><p>Working days, hours and applicable production records are maintained to help ensure payroll is calculated accurately.</p></div>
+            <div class="pay-item"><i class="fas fa-handshake"></i><h4>Respect &amp; Responsibility</h4><p>We aim to provide a respectful working environment, communicate terms clearly and value the skill and effort behind every order.</p></div>
+          </div>
+          <p class="pay-note">Rates and payment schedules are agreed with workers according to their role and arrangement. No fixed wage amount is stated here because rates may differ by task, skill level and working terms.</p>
+        </div>
+      </section>
     </div>
   </section>
 </div>
